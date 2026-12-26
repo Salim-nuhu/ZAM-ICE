@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Base layer: sensible defaults applied to every page.
+   Keeping these here means components stay free of repetitive reset code.
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    /* Smoother typing/scrolling on iOS, and 1rem = 16px everywhere. */
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-white font-sans text-zam-ink antialiased;
+    /* Nothing on this site should ever cause a sideways scroll bar. Individual
+       elements are still sized properly - this is only a safety net.
+       We use `clip` rather than `hidden` on purpose: `overflow: hidden` would
+       turn <body> into a scroll container, which is a known cause of sticky
+       headers misbehaving. `clip` trims the overflow without that side effect.
+       The `hidden` line above it is a fallback for older browsers that do not
+       understand `clip` yet. */
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold text-zam-navy;
+    /* Tighter line height reads better at large sizes. */
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A visible focus ring for keyboard users, on every interactive element.
+     Never remove this - it is how someone using the Tab key knows where they are. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-zam-aqua ring-offset-2;
+  }
+
+  /* Images should never overflow their container. */
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Respect the operating system's "reduce motion" setting.
+   Users who get motion sickness turn animations off at OS level; we honour that.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

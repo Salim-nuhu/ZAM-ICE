@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/images/favicon-192.png" />
+    <meta name="theme-color" content="#0A3D7A" />
+
+    <!--
+      Poppins (headings) + Inter (body), loaded from Google Fonts.
+      `preconnect` opens the connection early; `display=swap` shows fallback
+      text immediately instead of hiding text while the fonts download.
+      If you ever want the site to work offline, self-host these two families
+      in /public/fonts and replace this block with @font-face rules.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Default meta. Individual pages override the title and description
+         through the usePageMeta hook in src/hooks/usePageMeta.js -->
+    <title>ZAM Ice Natural Mineral Water | Zam Pac Company Limited</title>
+    <meta
+      name="description"
+      content="ZAM Ice Natural Mineral Water - sachet and bottled water produced on an automated line in Teiman, Greater Accra, by Zam Pac Company Limited."
+    />
+
+    <!-- Social sharing preview (WhatsApp, Facebook, X, LinkedIn).
+         NOTE: once the site has a live domain, change og:image to a FULL URL
+         (https://yourdomain.com/images/og-image.jpg). Some platforms will not
+         fetch a relative path, and Facebook in particular requires an absolute
+         one. og:image is 1200 x 630, which is the size those platforms crop to. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ZAM Ice Natural Mineral Water" />
+    <meta property="og:title" content="ZAM Ice Natural Mineral Water" />
+    <meta
+      property="og:description"
+      content="Safe, clean and affordable sachet and bottled water from Teiman, Greater Accra."
+    />
+    <meta property="og:image" content="/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The ZAM Ice Natural Mineral Water badge" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/images/og-image.jpg" />
+  </head>
+  <body>
+    <!-- React mounts into this empty div. Everything you see is built in JSX. -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
